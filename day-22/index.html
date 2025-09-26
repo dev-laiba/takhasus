@@ -1,0 +1,100 @@
+<body>
+    <script>
+        console.log("Bismillah hir Rehmanir Rahim");
+
+        let hasWudu = true;
+        let timeForPrayer = true;
+
+        if (hasWudu && timeForPrayer) {
+            console.log("نماز پڑھو");
+        } else {
+            console.log("نماز کے لیے تیاری کرو");
+        }
+
+        let isRamadan = true;
+        let isHealthy = true;
+
+        if (isRamadan && isHealthy) {
+            console.log("روزہ فرض ہے");
+        } else {
+            console.log("روزہ فرض نہیں");
+        }
+
+        let hasCash = true;
+        let hasFood = false;
+
+        if (hasCash || hasFood) {
+            console.log("صدقہ کریں");
+        } else {
+            console.log("صدقہ ممکن نہیں");
+        }
+
+        // let goldTola = prompt("enter your gold tola");
+        // let money = prompt("enter your money");
+
+        // if (goldTola > 7.5 || money > 50000) {
+        //     console.log("زکوٰة واجب");
+        // } else {
+        //     console.log("زکوٰة واجب نہیں");
+        // }
+
+        let prayedFajr = true;
+        let prayedIsha = false;
+
+        if (prayedFajr && prayedIsha) {
+            console.log("ماشاءاللہ! مکمل");
+        } else if (prayedFajr || prayedIsha) {
+            console.log("اچھی کوشش");
+        } else {
+            console.log("نماز قضا ہو گئی");
+        }
+
+        let isFriday = true;
+        let tookBath = true;
+        let worePerfume = true;
+
+        if (isFriday && (tookBath || worePerfume)) {
+            console.log("جمعہ کی تیاری مکمل");
+        } else {
+            console.log("تیاری ادھوری");
+        }
+        
+        let isMaghribTime = false;
+
+        if (isMaghribTime) {
+            console.log("روزہ افطار کریں");
+        } else {
+            console.log("ابھی انتظار کریں");
+        }
+
+        // let tasbihCount = prompt("enter tasbih count");
+
+        // if (tasbihCount >= 100) {
+        //     console.log("کافی ذکر کیا");
+        // } else if (tasbihCount > 0) {
+        //     console.log("مزید ذکر کریں");
+        // } else {
+        //     console.log("آج کوئی ذکر نہیں");
+        // }
+        // let totalsadqah = prompt("enter total sadqah");
+        // if(totalsadqah >500){
+        //     console.log("behtreen sadqah");
+
+        // }
+        // else if(totalsadqah>100){
+        //     console.log("achi koshish");
+        // }
+        // else{
+        //     console.log("izafa krain");
+        // }
+
+        let month = prompt("enter month");
+        if (month === "رمضان") {
+            console.log("روزے رکھو");
+        } else if (month === "ذوالحجہ") {
+            console.log("قربانی کی تیاری");
+        } else {
+            console.log("عام مہینہ");
+        }
+    </script>
+</body>

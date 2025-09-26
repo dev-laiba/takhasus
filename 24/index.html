@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>Enter your password</h1>
+<!-- <input type="text" placeholder="enter your name" id="name"> -->
+
+<!-- <button onclick="showname()">click me</button> -->
+<input type="password" placeholder="enter your password" id="passsword">
+<button onclick="checkpassword()">check password</button>
+<p id="message"></p>
+    <script>
+        function checkpassword(){
+            let password=document.getElementById("passsword").value;
+            let message;
+            if(password.length>=6){
+                message = "strong password"
+
+       message =document.getElementById("message").innertext=message;
+
+            }else{
+                message = "weak password";
+                 document.getElementById("message").innertext=message;
+            }
+        }
+//      function showname(){
+// let name=document.getElementById("name").value;
+// alert("your name is:" +name);
+     
+     
+    </script>
+</body>
+</html>

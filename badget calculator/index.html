@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> زندگی کا کاؤنٹ ڈاؤن کیلکولیٹر
+</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Noto Nastaliq Urdu", sans-serif;
+      text-align: center;
+      margin: 40px;
+      background:#db9797;
+    }
+    input, button {
+      font-size: 18px;
+      padding: 8px;
+      margin: 10px;
+      text-align: center;
+    }
+    button { cursor: pointer;background-color:black;color: #db9797; border-radius: 15px;}
+    button:hover{
+        color: bisque;
+        background-color:#8a6f6f;
+    }
+    #result {
+      font-size: 20px;
+      margin-top: 25px;
+      line-height: 1.8;
+    }
+    .progress-container {
+      width: 80%;
+      margin: 20px auto;
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 25px;
+    }
+    .progress-bar {
+      height: 25px;
+      line-height: 25px;
+      background: linear-gradient(90deg, #28a745, #218838);
+      width: 0%;
+      transition: width 1s ease-in-out;
+      color: white;
+      text-align: center;
+      font-size: 14px;
+    }
+    .highlight { color: darkgreen; font-weight: bold; }
+    .funny { color: purple; font-style: italic; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <h2>⏳ زندگی کا کاؤنٹ ڈاؤن کیلکولیٹر</h2>
+
+  <label>اپنی تاریخ پیدائش درج کریں:</label><br>
+  <input type="date" id="dob"><br><br>
+
+  <button onclick="calculateLife()">حساب کریں</button>
+
+  <div id="result"></div>
+  <div class="progress-container">
+    <div class="progress-bar" id="lifeBar">0%</div>
+  </div>
+
+  <script>
+    function calculateLife() {
+      let dob = document.getElementById("dob").value;
+      if (!dob) {
+        document.getElementById("result").innerHTML = "براہ کرم تاریخ پیدائش درج کریں!";
+        return;
+      }
+
+      let birthDate = new Date(dob);
+      let today = new Date();
+      let diff = today - birthDate;
+
+      // Calculate lived years, days
+      let yearsLived = today.getFullYear() - birthDate.getFullYear();
+      let totalDaysLived = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let totalSecondsLived = Math.floor(diff / 1000);
+
+      // Assume life expectancy = 100 years
+      let expectedYears = 100;
+      let totalLifeDays = expectedYears * 365;
+      let daysLeft = totalLifeDays - totalDaysLived;
+      let yearsLeft = expectedYears - yearsLived;
+
+      // Percentage lived
+      let percentLived = Math.min(100, Math.floor((totalDaysLived / totalLifeDays) * 100));
+
+      // Funny / Motivational message
+      let funMessage = "";
+      if (percentLived < 25) {
+        funMessage = "😎 آپ ابھی جوان ہیں، پوری زندگی آگے پڑی ہے!";
+      } else if (percentLived < 50) {
+        funMessage = "✨ آدھی زندگی گزر گئی ہے، باقی کو مزیدار بنائیں!";
+      } else if (percentLived < 100) {
+        funMessage = "⚡ وقت تیزی سے نکل رہا ہے، ہر لمحہ قیمتی ہے!";
+      } else {
+        funMessage = "🌹 ماشاءاللہ! آپ نے خوب زندگی دیکھی ہے، باقی لمحوں کو خاص بنائیں!";
+      }
+
+      // Show result
+      document.getElementById("result").innerHTML = `
+        <p class="highlight">🔹 آپ اب تک ${yearsLived} سال جی چکے ہیں۔</p>
+        <p>🔹 کل دن گزارے: ${totalDaysLived.toLocaleString()}</p>
+        <p>🔹 کل سیکنڈز گزارے: ${totalSecondsLived.toLocaleString()}</p>
+        <p class="funny">${funMessage}</p>
+      `;
+
+      // Animate progress bar
+      let bar = document.getElementById("lifeBar");
+      bar.style.width = percentLived + "%";
+      bar.innerText = percentLived + "%";
+    }
+  </script>
+
+</body>
+</html>
